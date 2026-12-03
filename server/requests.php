@@ -1,5 +1,8 @@
 <?php
 
+
+require_once '../config/db.php';
+
 $fullName = "";
 $emailAddress = "";
 $password = "";
