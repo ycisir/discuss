@@ -2,7 +2,7 @@
 
 	<h3 class="mb-3 fw-normal text-center">Create account</h3>
 
-	<form action="" method="post">
+	<form action="./server/requests.php" method="post" novalidate>
 		
 		<div class="mb-3">
 			<label for="fullName" class="form-label">Full name</label>
@@ -17,7 +17,7 @@
 
 		<div class="mb-3">
 			<label for="password" class="form-label">Password</label>
-			<input type="email" name="password" class="form-control" id="email">
+			<input type="email" name="securePassword" class="form-control" id="email">
 		</div>
 
 		<div class="mb-3">
