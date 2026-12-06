@@ -1,3 +1,8 @@
+<?php
+	session_start();
+	$user = $_SESSION['user'] ?? null;
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -14,11 +19,11 @@
 
 		<?php
 
-			if (isset($_GET['register']))
+			if (isset($_GET['register']) && !$user)
 			{
 				include_once './client/register.php';
 			}
-			elseif (isset($_GET['login']))
+			elseif (isset($_GET['login']) && !$user)
 			{
 				include_once './client/login.php';
 			}

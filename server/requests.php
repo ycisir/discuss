@@ -1,5 +1,6 @@
 <?php
 
+session_start();
 
 require_once '../config/db.php';
 
@@ -8,10 +9,15 @@ $emailAddress = "";
 $password = "";
 $errors = [];
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: /?register=true');
+    exit;
+}
+
 if ($_SERVER["REQUEST_METHOD"] === "POST")
 {
-	$fullName = trim($_POST["fullName"] ?? "");
-    $emailAddress = trim($_POST["emailAddress"] ?? "");
+	$fullName = ucfirst(trim($_POST["fullName"] ?? ""));
+    $emailAddress = strtolower(trim($_POST["emailAddress"] ?? ""));
     $password = $_POST["securePassword"] ?? "";
 
     // validate fullname
@@ -29,17 +35,30 @@ if ($_SERVER["REQUEST_METHOD"] === "POST")
     // validate password
     if (strlen($password) < 6)
     {
-        $errors[] = "Password must contain at least 8 characters.";
+        $errors[] = "Password must contain at least 6 characters.";
     }
 
     // process request
-    if (empty($errors))
+    if ($errors)
     {
-    	// convert password into hash
-    	$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+        $_SESSION['errors'] = $errors;
+        $_SESSION['old'] = ['fullName' => $fullName, 'emailAddress' => $emailAddress];
 
-    	echo $fullName . "<br>";
-    	echo $emailAddress . "<br>";
-    	echo $password . "<br>";
+        header('Location: /?register=true');
+        exit;
+    }
+
+    // convert password into hash
+    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+    $stmt = $pdo->prepare("INSERT INTO users(name, email, password) VALUES(?, ?, ?)");
+    $user = $stmt->execute([$fullName, $emailAddress, $hashedPassword]);
+
+    if ($user)
+    {
+        $_SESSION['success'] = "User registered successfully.";
+        $_SESSION['user'] = ["full_name"=>$fullName, "email"=>$emailAddress];
+        header('Location: /');
+        exit;
     }
 }

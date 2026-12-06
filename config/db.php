@@ -9,7 +9,7 @@ $dsn = "mysql:host=$hostname;dbname=$dbname";
 
 try
 {
-	$conn = new PDO($dsn, $username, $password, $options);
+	$pdo = new PDO($dsn, $username, $password, $options);
 }
 catch (PDOException $e)
 {
