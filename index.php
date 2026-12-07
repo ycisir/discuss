@@ -1,8 +1,7 @@
 <?php
 	session_start();
-	$user = $_SESSION['user'] ?? null;
+    $user = $_SESSION['user'] ?? null;
 ?>
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -15,9 +14,11 @@
 
 	<?php include_once './client/header.php'; ?>
 
-	<div class="container">
+	<div class="container mt-3">
 
 		<?php
+
+			include_once __DIR__ . '/client/includes/messages.php';
 
 			if (isset($_GET['register']) && !$user)
 			{

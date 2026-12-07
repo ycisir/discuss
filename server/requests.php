@@ -4,61 +4,92 @@ session_start();
 
 require_once '../config/db.php';
 
-$fullName = "";
-$emailAddress = "";
-$password = "";
+$params = ["fullName" => "", "emailAddress" => "", "securePassword" => ""];
 $errors = [];
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: /?register=true');
-    exit;
-}
-
-if ($_SERVER["REQUEST_METHOD"] === "POST")
+if (isset($_POST['register']))
 {
-	$fullName = ucfirst(trim($_POST["fullName"] ?? ""));
-    $emailAddress = strtolower(trim($_POST["emailAddress"] ?? ""));
-    $password = $_POST["securePassword"] ?? "";
+	$params["fullName"] = ucfirst(trim($_POST["fullName"] ?? ""));
+	$params["emailAddress"] = strtolower(trim($_POST["emailAddress"] ?? ""));
+	$params["securePassword"] = $_POST["securePassword"] ?? "";
 
-    // validate fullname
-    if ($fullName === "")
+	if ($params["fullName"] === "")
+	{
+		$errors["fullName"] = "Full name required!";
+	}
+
+	// validate email and check unique email
+	$stmt = $pdo->prepare("SELECT email FROM users WHERE email=?");
+	$stmt->execute([$params["emailAddress"]]);
+	$existingUser = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!filter_var($params['emailAddress'], FILTER_VALIDATE_EMAIL) || $params['emailAddress'] === "")
     {
-    	$errors[] = "Full name required!";
+		$errors["emailAddress"] = "Valid email address required!";
     }
-
-    // validate email
-    if (!filter_var($emailAddress, FILTER_VALIDATE_EMAIL))
+    elseif ($existingUser !== false)
     {
-    	$errors[] = "Valid email address required!";
+		$errors["emailAddress"] = "Email address is already registered!";
     }
 
     // validate password
-    if (strlen($password) < 6)
+    if (strlen($params["securePassword"]) < 6 || $params["securePassword"] === "")
     {
-        $errors[] = "Password must contain at least 6 characters.";
+        $errors["securePassword"] = "Password must contain at least 6 characters.";
+    }
+
+    if ($errors)
+    {
+		$old = ["fullName" => $params["fullName"], "emailAddress" => $params["emailAddress"]];
+		header('Location: /?register=true&' . http_build_query(["errors" => $errors, "old" => $old]));
+		exit;
     }
 
     // process request
-    if ($errors)
+    if (!$errors)
     {
-        $_SESSION['errors'] = $errors;
-        $_SESSION['old'] = ['fullName' => $fullName, 'emailAddress' => $emailAddress];
+		// convert password into hash
+		$hashedPassword = password_hash($params["securePassword"], PASSWORD_DEFAULT);
+		$stmt = $pdo->prepare("INSERT INTO users(name, email, password) VALUES(?, ?, ?)");
+		$stmt->execute([$params['fullName'], $params['emailAddress'], $hashedPassword]);
+		header('Location: /?login=true&success_message=' . urlencode("User registered successfully."));
+		exit;
+    }
+}
 
-        header('Location: /?register=true');
-        exit;
+
+if (isset($_POST['login']))
+{
+    $params['emailAddress'] = strtolower(trim($_POST["emailAddress"] ?? ""));
+    $params['password'] = $_POST["securePassword"] ?? "";
+
+    if ($params['emailAddress'] === "" || $params['emailAddress'] === "")
+    {
+		header('Location: /?login=true&error_message=' . urldecode('Invalid email/password!'));
+		exit;
     }
 
-    // convert password into hash
-    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+    $stmt = $pdo->prepare("SELECT * FROM users WHERE email=?");
+    $stmt->execute([$params['emailAddress']]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    $stmt = $pdo->prepare("INSERT INTO users(name, email, password) VALUES(?, ?, ?)");
-    $user = $stmt->execute([$fullName, $emailAddress, $hashedPassword]);
 
-    if ($user)
+    if ($user && password_verify($params['password'], $user['password']))
     {
-        $_SESSION['success'] = "User registered successfully.";
-        $_SESSION['user'] = ["full_name"=>$fullName, "email"=>$emailAddress];
-        header('Location: /');
+        $_SESSION['user'] = ["name"=>$user['name'], "email"=>$user['email']];
+        header('Location: /?success_message=' . urlencode('Logged in successfully.'));
+    }
+    else
+    {
+        header('Location: /?login=true&error_message=' . urlencode('Invalid email/password!'));
         exit;
     }
+}
+
+
+
+if (isset($_GET['logout']))
+{
+	session_unset();
+	header('Location: /?login=true&success_message=' . urlencode('Logged out successfully'));
 }

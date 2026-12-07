@@ -1,6 +1,3 @@
-<?php
-    $user = $_SESSION['user'] ?? null;
-?>
 <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
     <div class="container">
         <a class="navbar-brand navbar-brand-logo fw-bold" href="./index.php">
@@ -26,7 +23,7 @@
                     </li>
                 <? else: ?>
                     <li class="nav-item">
-                        <a class="nav-link" href="?register=true">Logout</a>
+                        <a class="nav-link" href="./server/requests.php?logout=true">Logout</a>
                     </li>
                 <? endif; ?>
 
@@ -41,6 +38,7 @@
                 <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
                 <button class="btn btn-outline-success" type="submit">Search</button>
             </form>
+            <?= isset($user['name']) ?? ''; ?>
         </div>
     </div>
 </nav>
