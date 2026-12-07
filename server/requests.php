@@ -27,7 +27,7 @@ if (isset($_POST['register']))
     {
 		$errors["emailAddress"] = "Valid email address required!";
     }
-    elseif ($existingUser !== false)
+    elseif ($existingUser) // if valid email but also in db
     {
 		$errors["emailAddress"] = "Email address is already registered!";
     }
