@@ -28,6 +28,11 @@
 		{
 			include_once './client/login.php';
 		}
+
+		if (isset($_GET['ask']) && $user)
+		{
+			include_once './client/ask.php';
+		}
 		?>
 
 	</div>
