@@ -17,22 +17,17 @@
 	<div class="container mt-3">
 
 		<?php
+		include_once __DIR__ . '/client/includes/messages.php';
 
-			include_once __DIR__ . '/client/includes/messages.php';
+		if (isset($_GET['register']) && !$user)
+		{
+			include_once './client/register.php';
+		}
 
-			if (isset($_GET['register']) && !$user)
-			{
-				include_once './client/register.php';
-			}
-			elseif (isset($_GET['login']) && !$user)
-			{
-				include_once './client/login.php';
-			}
-			else
-			{
-
-			}
-
+		if (isset($_GET['login']) && !$user)
+		{
+			include_once './client/login.php';
+		}
 		?>
 
 	</div>

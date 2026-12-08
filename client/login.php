@@ -19,5 +19,9 @@
 			<button type="submit" class="btn btn-primary" name="login">Login</button>
 		</div>
 
+		<div class="mb-3">
+			New user create an account ? <a href="?register=true">Register</a>
+		</div>
+
 	</form>
 </div>
