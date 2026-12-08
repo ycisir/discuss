@@ -9,8 +9,8 @@ $errors = [];
 
 if (isset($_POST['register']))
 {
-	$params["fullName"] = ucfirst(trim($_POST["fullName"] ?? ""));
-	$params["emailAddress"] = strtolower(trim($_POST["emailAddress"] ?? ""));
+	$params["fullName"] = trim($_POST["fullName"] ?? "");
+	$params["emailAddress"] = trim($_POST["emailAddress"] ?? "");
 	$params["securePassword"] = $_POST["securePassword"] ?? "";
 
 	if ($params["fullName"] === "")
@@ -51,7 +51,7 @@ if (isset($_POST['register']))
 		// convert password into hash
 		$hashedPassword = password_hash($params["securePassword"], PASSWORD_DEFAULT);
 		$stmt = $pdo->prepare("INSERT INTO users(name, email, password) VALUES(?, ?, ?)");
-		$stmt->execute([$params['fullName'], $params['emailAddress'], $hashedPassword]);
+		$stmt->execute([ucfirst($params['fullName']), strtolower($params['emailAddress']), $hashedPassword]);
 		header('Location: /?login=true&success_message=' . urlencode("User registered successfully."));
 		exit;
     }
@@ -63,9 +63,9 @@ if (isset($_POST['login']))
     $params['emailAddress'] = strtolower(trim($_POST["emailAddress"] ?? ""));
     $params['password'] = $_POST["securePassword"] ?? "";
 
-    if ($params['emailAddress'] === "" || $params['emailAddress'] === "")
+    if ($params['emailAddress'] === "" || $params['securePassword'])
     {
-		header('Location: /?login=true&error_message=' . urldecode('Invalid email/password!'));
+		header('Location: /?login=true&error_message=' . urldecode('Enter valid email address and password!'));
 		exit;
     }
 
