@@ -18,7 +18,7 @@
 
 
 		<div class="mb-3">
-			<label for="password" class="form-label">Password</label>
+			<label for="securePassword" class="form-label">Password</label>
 			<input type="password" name="securePassword" class="form-control">
 			<span class="text-danger"><?= htmlspecialchars($_GET['errors']['securePassword'] ?? "", ENT_QUOTES, 'UTF-8') ?></span>
 		</div>
