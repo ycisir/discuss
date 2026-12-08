@@ -29,10 +29,6 @@
                     <li class="nav-item">
                         <a class="nav-link" href="?login=true">Login</a>
                     </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="?register=true">Register</a>
-                    </li>
                 <? else: ?>
                     <li class="nav-item">
                         <a class="nav-link" aria-disabled="true" href="?ask=true">Ask questions</a>

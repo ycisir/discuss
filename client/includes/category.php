@@ -8,7 +8,7 @@ $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
-<select name="category" class="form-select">
+<select name="category_id" class="form-select">
 	<option value="">Select a category</option>
 	<? foreach ($categories as $category): ?>
 		<option value="<?= $category['id'] ?>"><?= $category['name'] ?></option>

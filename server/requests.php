@@ -4,15 +4,28 @@ session_start();
 
 require_once '../config/db.php';
 
-$fullName = "";
-$emailAddress = "";
-$securePassword = "";
 $errors = [];
+
+
+if (isset($_GET['logout']))
+{
+    $_SESSION = [];
+    session_destroy();
+    header('Location: /?login=true&success_message=' . urlencode('Logged out successfully'));
+    exit;
+}
+
+
+if ($_SERVER["REQUEST_METHOD"] !== "POST")
+{
+    header('Location: /');
+    exit;
+}
 
 if (isset($_POST['register']))
 {
-	$fullName = ucfirst(trim($_POST["fullName"] ?? ""));
-	$emailAddress = strtolower(trim($_POST["emailAddress"] ?? ""));
+	$fullName = trim($_POST["fullName"] ?? "");
+	$emailAddress = trim($_POST["emailAddress"] ?? "");
 	$securePassword = $_POST["securePassword"] ?? "";
 
 	if ($fullName === "")
@@ -83,17 +96,42 @@ if (isset($_POST['login']))
     }
 
     session_regenerate_id(true);
-    $_SESSION['user'] = ["name"=>$user['name'], "email"=>$user['email']];
+    $_SESSION['user'] = ["id"=>$user["id"], "name"=>$user['name'], "email"=>$user['email']];
     header('Location: /?success_message=' . urlencode('Logged in successfully.'));
     exit;
 }
 
 
 
-if (isset($_GET['logout']))
+if (isset($_POST['ask'] ))
 {
-    $_SESSION = [];
-	session_destroy();
-	header('Location: /?login=true&success_message=' . urlencode('Logged out successfully'));
-    exit;
+    $title = trim($_POST["title"] ?? "");
+    $description = trim($_POST["description"] ?? "");
+    $userId = $_SESSION["user"]["id"];
+    $categoryId = $_POST["category_id"] ?? "";
+
+    if ($title === "")
+    {
+        $errors["title"] = "Title required!";
+    }
+
+    if (empty($categoryId))
+    {
+        $errors["category"] = "Select category!";
+    }
+
+    if ($errors)
+    {
+        $old = ["title" => $title, "description" => $description, "categoryId"=>$categoryId];
+        header('Location: /?ask=true&' . http_build_query(["errors" => $errors, "old" => $old]));
+        exit;
+    }
+
+    if (!$errors)
+    {
+        $stmt = $pdo->prepare("INSERT INTO questions(title, description, user_id, category_id) VALUES(?, ?, ?, ?)");
+        $stmt->execute([$title, $description, $userId, $categoryId]);
+        header('Location: /?success_message=' . urlencode("Question created successfully."));
+        exit;
+    }
 }
