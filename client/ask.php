@@ -16,13 +16,7 @@
 
 		<div class="mb-3">
 			<label for="category" class="form-label">Category</label>
-			<select name="category" class="form-select">
-				<option value="">Select a category</option>
-				<option value="">General</option>
-				<option value="">Linux</option>
-				<option value="">PHP</option>
-				<option value="">Laravel</option>
-			</select>
+			<?php include_once __DIR__ . '/includes/category.php'; ?>
 		</div>
 
 		<div class="mb-3">
