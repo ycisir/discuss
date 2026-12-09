@@ -14,7 +14,7 @@ $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <ul class="list-group text-center">
 	<? foreach($categories as $category): ?>
 		<li class="list-group-item align-items-center border-0">
-			<a href="#" class="text-decoration-none"><?= ucfirst($category["name"]) ?></a>
+			<a href="#" class="text-decoration-none"><?= htmlspecialchars(ucfirst($category["name"])) ?></a>
 			<span class="text-muted">( 19 )</span>
 		</li>
  	<? endforeach; ?>

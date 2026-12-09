@@ -1,6 +1,7 @@
 <?php
 	session_start();
     $user = $_SESSION['user'] ?? null;
+    date_default_timezone_set("Asia/Kolkata");
 ?>
 <!DOCTYPE html>
 <html>
@@ -31,9 +32,14 @@
 		{
 			include_once './client/ask.php';
 		}
+		elseif (isset($_GET['q-id']))
+		{
+			// question details page
+			include_once './client/question.php';
+		}
 		else
 		{
-			// home page
+			// list all questions/home page
 			include_once './client/questions.php';
 		}
 		?>
