@@ -4,6 +4,6 @@
 	</div>
 
 	<div class="col-md-4">
-		<?php include_once __DIR__ . '/includes/category-questions-sidebar.php'; ?>
+		<?php include_once __DIR__ . '/includes/questions-sidebar.php'; ?>
 	</div>
 </div>

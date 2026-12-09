@@ -1,6 +1,6 @@
 <div class="row">
 	<div class="col-md-9">
-		<?php include_once __DIR__ . '/includes/all-questions.php'; ?>
+		<?php include_once __DIR__ . '/includes/questions-list.php'; ?>
 	</div>
 
 	<div class="col-md-3">

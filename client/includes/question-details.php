@@ -16,32 +16,35 @@ $question = $stmt->fetch(PDO::FETCH_ASSOC);
 
 ?>
 
-<small class="fst-italic">By <?= htmlspecialchars(ucwords($question['author_name'])) ?> · <?= date('g:i a', strtotime($question['created_at'])) ?></small>		
+<div class="mb-3">
+	<small class="fst-italic">By <?= htmlspecialchars(ucwords($question['author_name'])) ?> · <?= date('g:i a', strtotime($question['created_at'])) ?></small>
 
-<h4 class="fw-light text-primary">
-	Question: <?= htmlspecialchars($question["title"]) ?>
-</h4>
+	<h4 class="fw-light text-primary">
+		Question: <?= htmlspecialchars($question["title"]) ?>
+	</h4>
 
-<p class="text-muted">
-	Description: <?= htmlspecialchars($question["description"]) ?>
-<p>
+	<p class="text-muted">
+		Description: <?= htmlspecialchars($question["description"]) ?>
+	<p>
+</div>
 
 <div class="mb-3">
 	Answers:
 </div>
 
+<? if ($currentUser): ?>
 
-<div class="">
-
-	<form action="" method="post" novalidate>
-		
+	<form action="./server/requests.php" method="post" novalidate>
+		<input type="hidden" name="question_id" value="<?= $qId ?>">
 		<div class="mb-3">
-			<textarea rows="3" name="description" class="form-control" value="" placeholder="Write your answer"></textarea>
+			<textarea rows="3" name="message_body" class="form-control" value="" placeholder="Write your answer"></textarea>
 		</div>
 
 		<div class="mb-3">
-			<button type="submit" class="btn btn-primary" name="ask">Post</button>
+			<button type="submit" class="btn btn-primary">Post</button>
 		</div>
 
 	</form>
-</div>
+<? else: ?>
+	<p class="text-center text-muted small">Register/Login to answer this question.</p>
+<? endif; ?>

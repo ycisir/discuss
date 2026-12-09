@@ -22,7 +22,7 @@
                     <a class="nav-link" aria-disabled="true" href="/">Home</a>
                 </li>
 
-                <? if(!$user): ?>
+                <? if(!$currentUser): ?>
                     <li class="nav-item">
                         <a class="nav-link" href="?login=true">Login</a>
                     </li>
@@ -32,7 +32,7 @@
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <?= ucwords($user["name"]) ?>
+                            <?= ucwords($currentUser["name"]) ?>
                         </a>
 
                         <ul class="dropdown-menu">

@@ -1,6 +1,6 @@
 <?php
 	session_start();
-    $user = $_SESSION['user'] ?? null;
+    $currentUser = $_SESSION["user"] ?? null;
     date_default_timezone_set("Asia/Kolkata");
 ?>
 <!DOCTYPE html>
@@ -20,15 +20,15 @@
 		<?php
 		include_once __DIR__ . '/client/includes/messages.php';
 
-		if (isset($_GET['register']) && !$user)
+		if (isset($_GET['register']) && !$currentUser)
 		{
 			include_once './client/register.php';
 		}
-		elseif (isset($_GET['login']) && !$user)
+		elseif (isset($_GET['login']) && !$currentUser)
 		{
 			include_once './client/login.php';
 		}
-		elseif (isset($_GET['ask']) && $user)
+		elseif (isset($_GET['ask']) && $currentUser)
 		{
 			include_once './client/ask.php';
 		}

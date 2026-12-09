@@ -1,6 +1,7 @@
 <?php
 
 session_start();
+$currentUser = $_SESSION["user"] ?? null;
 
 require_once '../config/db.php';
 
@@ -103,11 +104,10 @@ if (isset($_POST['login']))
 
 
 
-if (isset($_POST['ask'] ))
+if (isset($_POST['ask']) && $currentUser)
 {
     $title = trim($_POST["title"] ?? "");
     $description = trim($_POST["description"] ?? "");
-    $userId = $_SESSION["user"]["id"];
     $categoryId = $_POST["category_id"] ?? "";
 
     if ($title === "")
@@ -130,8 +130,26 @@ if (isset($_POST['ask'] ))
     if (!$errors)
     {
         $stmt = $pdo->prepare("INSERT INTO questions(title, description, user_id, category_id) VALUES(?, ?, ?, ?)");
-        $stmt->execute([$title, $description, $userId, $categoryId]);
+        $stmt->execute([$title, $description, $currentUser["id"], $categoryId]);
         header('Location: /?success_message=' . urlencode("Question created successfully."));
         exit;
     }
+}
+
+
+if (isset($_POST['message_body']) && $currentUser)
+{
+    $body = trim($_POST["message_body"] ?? "");
+    $questionId = $_POST["question_id"] ?? "";
+
+    if ($body === "")
+    {
+        header('Location: /?q-id=' . $questionId . '&error_message=' . urlencode("Please write your answer!"));
+        exit;
+    }
+
+    $stmt = $pdo->prepare("INSERT INTO answers(body, question_id, user_id) VALUES(?, ?, ?)");
+    $stmt->execute([$body, $questionId, $currentUser["id"]]);
+    header('Location: /?q-id=' . $questionId . '&success_message=' . urlencode("Answer posted successfully."));
+    exit;
 }
