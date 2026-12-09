@@ -19,10 +19,7 @@
 
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link" aria-disabled="true">Category</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" aria-disabled="true">Latest Questions</a>
+                    <a class="nav-link" aria-disabled="true" href="/">Home</a>
                 </li>
 
                 <? if(!$user): ?>
@@ -33,13 +30,17 @@
                     <li class="nav-item">
                         <a class="nav-link" aria-disabled="true" href="?ask=true">Ask questions</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="./server/requests.php?logout=true">Logout</a>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <?= ucwords($user["name"]) ?>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="./server/requests.php?logout=true">Logout</a></li>
+                        </ul>
                     </li>
                 <? endif; ?>
             </ul>
-
-            <?= isset($user['name']) ?? ''; ?>
         </div>
     </div>
 </nav>

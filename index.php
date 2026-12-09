@@ -23,15 +23,18 @@
 		{
 			include_once './client/register.php';
 		}
-
-		if (isset($_GET['login']) && !$user)
+		elseif (isset($_GET['login']) && !$user)
 		{
 			include_once './client/login.php';
 		}
-
-		if (isset($_GET['ask']) && $user)
+		elseif (isset($_GET['ask']) && $user)
 		{
 			include_once './client/ask.php';
+		}
+		else
+		{
+			// home page
+			include_once './client/questions.php';
 		}
 		?>
 

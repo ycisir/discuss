@@ -18,7 +18,7 @@
 
 		<div class="mb-3">
 			<label for="category" class="form-label">Category</label>
-			<?php include_once __DIR__ . '/includes/category.php'; ?>
+			<?php include_once __DIR__ . '/includes/category-select.php'; ?>
 			<span class="text-danger"><?= htmlspecialchars($_GET['errors']['category'] ?? "", ENT_QUOTES, 'UTF-8') ?></span>
 		</div>
 

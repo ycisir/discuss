@@ -35,10 +35,10 @@ if (isset($_POST['register']))
 
 	// validate email and check unique email
 	$stmt = $pdo->prepare("SELECT email FROM users WHERE email=?");
-	$stmt->execute([$emailAddress]);
+	$stmt->execute([strtolower($emailAddress)]);
 	$existingUser = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if (!filter_var($emailAddress, FILTER_VALIDATE_EMAIL) || $emailAddress === "")
+    if (!filter_var(strtolower($emailAddress), FILTER_VALIDATE_EMAIL) || $emailAddress === "")
     {
 		$errors["emailAddress"] = "Valid email address required!";
     }
@@ -66,7 +66,7 @@ if (isset($_POST['register']))
 		// convert password into hash
 		$hashedPassword = password_hash($securePassword, PASSWORD_DEFAULT);
 		$stmt = $pdo->prepare("INSERT INTO users(name, email, password) VALUES(?, ?, ?)");
-		$stmt->execute([$fullName, $emailAddress, $hashedPassword]);
+		$stmt->execute([$fullName, strtolower($emailAddress), $hashedPassword]);
 		header('Location: /?login=true&success_message=' . urlencode("User registered successfully."));
 		exit;
     }
