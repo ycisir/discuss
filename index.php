@@ -9,11 +9,11 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Discuss Online</title>
-	<?php include_once './client/common-files.php'; ?>
+	<?php include_once './client/includes/common-files.php'; ?>
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-	<?php include_once './client/header.php'; ?>
+	<?php include_once './client/includes/header.php'; ?>
 
 	<div class="container mt-3">
 
@@ -46,7 +46,7 @@
 
 	</div>
 
-	<?php include_once './client/footer.php'; ?>
+	<?php include_once './client/includes/footer.php'; ?>
 
 </body>
 </html>
