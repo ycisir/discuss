@@ -4,11 +4,19 @@ require_once './config/db.php';
 require_once './server/models/Question.php';
 
 $questionModel = new Question($pdo);
+// category id
 $cId = filter_input(INPUT_GET, 'c-id', FILTER_VALIDATE_INT);
+
+// user id
+$uId = filter_input(INPUT_GET, 'u-id', FILTER_VALIDATE_INT);
 
 if ($cId)
 {
 	$questions = $questionModel->findByCategory($cId);
+}
+elseif ($uId)
+{
+	$questions = $questionModel->findByUser($uId);
 }
 else
 {
@@ -18,8 +26,17 @@ else
 ?>
 
 <div class="text-center">
-	<h3 class="mt-3 mb-1 fw-normal">Latest questions</h3>
-	<small class="text-muted fw-light">Our forums have total <?= count($questionModel->getAll()) ?> questions and still counting...</small>
+	<h3 class="mt-3 mb-1 fw-normal">
+		<?= $uId ? "My questions" : "Latest questions" ?>
+	</h3>
+
+	<small class="text-muted fw-light">
+		<? if($uId): ?>
+			You have posted <?= count($questionModel->findByUser($uId)) ?> questions.
+		<? else: ?>
+			Our forums have total <?= count($questionModel->getAll()) ?> questions and still counting...
+		<? endif; ?>
+	</small>
 </div>
 
 <? foreach($questions as $question): ?>

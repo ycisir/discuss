@@ -43,6 +43,13 @@ class Question
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 
+	public function findByUser($user_id)
+	{
+		$stmt = $this->pdo->prepare("SELECT * FROM questions WHERE user_id=? ORDER BY created_at DESC");
+        $stmt->execute([$user_id]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+	}
+
 	public function create($title, $description, $user_id, $category_id)
 	{
 		$stmt = $this->pdo->prepare("INSERT INTO questions(title, description, user_id, category_id) VALUES(?, ?, ?, ?)");

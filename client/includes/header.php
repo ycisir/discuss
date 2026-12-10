@@ -36,6 +36,7 @@
                         </a>
 
                         <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="?u-id=<?= $currentUser["id"] ?>">My Questions</a></li>
                             <li><a class="dropdown-item" href="./server/requests.php?logout=true">Logout</a></li>
                         </ul>
                     </li>

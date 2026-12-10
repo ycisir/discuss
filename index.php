@@ -42,6 +42,11 @@
 			// this show questions list based on clicked category
 			include_once './client/questions.php';
 		}
+		elseif (isset($_GET['u-id']))
+		{
+			// this show users questions
+			include_once './client/questions.php';
+		}
 		else
 		{
 			// list all questions/home page
