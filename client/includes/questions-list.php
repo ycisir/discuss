@@ -15,7 +15,9 @@ $questions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 	<div class="card mb-3 border-0 border-bottom">
 	    <div class="card-body">
 			<h4 class="card-title fw-light"><a href="/?q-id=<?= $question["id"] ?>" class="text-decoration-none"><?= htmlspecialchars(ucfirst($question["title"])) ?></a></h4>
-			<small class="card-text fw-light"><?= htmlspecialchars(ucfirst($question["description"])) ?></small>
+			<small class="card-text fw-light">
+				Description: <?= !empty($question["description"]) ? htmlspecialchars($question["description"]) : "No description!" ?>
+			</small>
 	  	</div>
 	</div>
 <? endforeach; ?>

@@ -5,10 +5,12 @@ $qId = $_GET["q-id"];
 
 // get question by id includes author name using joins
 $stmt = $pdo->prepare("
-	SELECT question.title, question.description, question.created_at, user.name AS author_name 
-	FROM questions AS question 
-	JOIN users AS user 
-	ON user.id = question.user_id 
+	SELECT question.title, question.description, question.created_at, user.name AS author_name, category.name AS category_name
+	FROM questions AS question
+	JOIN users AS user
+	ON user.id = question.user_id
+	JOIN categories AS category
+	ON category.id = question.category_id
 	WHERE question.id=?");
 
 $stmt->execute([$qId]);
@@ -23,8 +25,12 @@ $question = $stmt->fetch(PDO::FETCH_ASSOC);
 		Question: <?= htmlspecialchars($question["title"]) ?>
 	</h4>
 
+	<small class="text-muted">
+		Category: <?= htmlspecialchars($question["category_name"]) ?>
+	</small>
+
 	<p class="text-muted">
-		Description: <?= htmlspecialchars($question["description"]) ?>
+		Description: <?= !empty($question["description"]) ? htmlspecialchars($question["description"]) : "No description!" ?>
 	<p>
 </div>
 
