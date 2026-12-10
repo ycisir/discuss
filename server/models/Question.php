@@ -33,9 +33,11 @@ class Question
 		return $stmt->fetch(PDO::FETCH_ASSOC);
 	}
 
-	// todo get all questions by category
-	public function findByCategory($categoryId)
+	public function findByCategory($category_id)
 	{
+		$stmt = $this->pdo->prepare("SELECT * FROM questions WHERE category_id=? ORDER BY created_at DESC");
+        $stmt->execute([$category_id]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 
 	public function create($title, $description, $user_id, $category_id)

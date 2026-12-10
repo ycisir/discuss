@@ -37,6 +37,11 @@
 			// question details page
 			include_once './client/question.php';
 		}
+		elseif (isset($_GET['c-id']))
+		{
+			// this show questions list based on clicked category
+			include_once './client/questions.php';
+		}
 		else
 		{
 			// list all questions/home page
