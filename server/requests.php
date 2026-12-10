@@ -6,10 +6,12 @@ $currentUser = $_SESSION["user"] ?? null;
 require_once '../config/db.php';
 require_once './models/User.php';
 require_once './models/Question.php';
+require_once './models/Answer.php';
 
 $errors = [];
 $userModel = new User($pdo);
 $questionModel = new Question($pdo);
+$answerModel = new Answer($pdo);
 
 
 if (isset($_GET['logout']))
@@ -141,8 +143,7 @@ if (isset($_POST['message_body']) && $currentUser)
         exit;
     }
 
-    $stmt = $pdo->prepare("INSERT INTO answers(body, question_id, user_id) VALUES(?, ?, ?)");
-    $stmt->execute([$body, $questionId, $currentUser["id"]]);
+    $answerModel->create($body, $questionId, $currentUser["id"]);
     header('Location: /?q-id=' . $questionId . '&success_message=' . urlencode("Answer posted successfully."));
     exit;
 }
