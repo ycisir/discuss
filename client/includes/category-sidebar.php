@@ -4,7 +4,7 @@ require_once './config/db.php';
 require_once './server/models/Category.php';
 
 $categoryModel = new Category($pdo);
-$categories = $categoryModel->getAllCategories();
+$categories = $categoryModel->getAll();
 
 ?>
 

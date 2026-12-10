@@ -7,7 +7,7 @@ require_once './server/models/Question.php';
 
 $questionModel = new Question($pdo);
 $id = filter_input(INPUT_GET, 'q-id', FILTER_VALIDATE_INT);
-$question = $id ? $questionModel->getQuestionById($id) : false;
+$question = $id ? $questionModel->findById($id) : false;
 
 if (!$question) {
 	exit("Question not found!");
@@ -38,7 +38,7 @@ if (!$question) {
 <? if ($currentUser): ?>
 
 	<form action="./server/requests.php" method="post" novalidate>
-		<input type="hidden" name="question_id" value="<?= $qId ?>">
+		<input type="hidden" name="question_id" value="<?= $id ?>">
 		<div class="mb-3">
 			<textarea rows="3" name="message_body" class="form-control" value="" placeholder="Write your answer"></textarea>
 		</div>

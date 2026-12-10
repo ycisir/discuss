@@ -9,7 +9,7 @@ class Question
 		$this->pdo = $pdo;
 	}
 
-	public function getAllQuestions()
+	public function getAll()
 	{
 		// todo need to apply paginations
 		$stmt = $this->pdo->prepare("SELECT * FROM questions ORDER BY created_at DESC");
@@ -17,7 +17,7 @@ class Question
 		return $stmt->fetchAll(PDO::FETCH_ASSOC);;
 	}
 
-	public function getQuestionById($id)
+	public function findById($id)
 	{
 		$stmt = $this->pdo->prepare("
 		SELECT question.title, question.description, question.created_at, user.name AS author_name, category.name AS category_name
@@ -34,8 +34,12 @@ class Question
 	}
 
 	// todo get all questions by category
-	public function getQuestionsByCategory($categoryId)
+	public function findByCategory($categoryId)
 	{
-		
 	}
+
+	// public function create()
+	// {
+
+	// }
 }

@@ -9,7 +9,7 @@ class Category
 		$this->pdo = $pdo;
 	}
 
-	public function getAllCategories()
+	public function getAll()
 	{
 		// todo apply count and get only category who has atleast one questions
 		$stmt = $this->pdo->prepare("SELECT * FROM categories ORDER BY created_at DESC");
