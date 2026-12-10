@@ -4,8 +4,10 @@ session_start();
 $currentUser = $_SESSION["user"] ?? null;
 
 require_once '../config/db.php';
+require_once './models/User.php';
 
 $errors = [];
+$user = new User($pdo);
 
 
 if (isset($_GET['logout']))
@@ -26,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST")
 if (isset($_POST['register']))
 {
 	$fullName = trim($_POST["fullName"] ?? "");
-	$emailAddress = trim($_POST["emailAddress"] ?? "");
+	$emailAddress = strtolower(trim($_POST["emailAddress"] ?? ""));
 	$securePassword = $_POST["securePassword"] ?? "";
 
 	if ($fullName === "")
@@ -35,15 +37,11 @@ if (isset($_POST['register']))
 	}
 
 	// validate email and check unique email
-	$stmt = $pdo->prepare("SELECT email FROM users WHERE email=?");
-	$stmt->execute([strtolower($emailAddress)]);
-	$existingUser = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if (!filter_var(strtolower($emailAddress), FILTER_VALIDATE_EMAIL) || $emailAddress === "")
+    if (!filter_var($emailAddress, FILTER_VALIDATE_EMAIL) || $emailAddress === "")
     {
 		$errors["emailAddress"] = "Valid email address required!";
     }
-    elseif ($existingUser) // if valid email but also in db
+    elseif ($user->emailExists($emailAddress)) // if valid email but also in db
     {
 		$errors["emailAddress"] = "Email address is already registered!";
     }
@@ -64,10 +62,7 @@ if (isset($_POST['register']))
     // process request
     if (!$errors)
     {
-		// convert password into hash
-		$hashedPassword = password_hash($securePassword, PASSWORD_DEFAULT);
-		$stmt = $pdo->prepare("INSERT INTO users(name, email, password) VALUES(?, ?, ?)");
-		$stmt->execute([$fullName, strtolower($emailAddress), $hashedPassword]);
+		$user->register($fullName, $emailAddress, $securePassword);
 		header('Location: /?login=true&success_message=' . urlencode("User registered successfully."));
 		exit;
     }
