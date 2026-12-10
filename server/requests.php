@@ -8,6 +8,7 @@ require_once './models/User.php';
 require_once './models/Question.php';
 require_once './models/Answer.php';
 require_once './validators/UserValidator.php';
+require_once './validators/QuestionValidator.php';
 
 
 $userModel = new User($pdo);
@@ -88,22 +89,13 @@ if (isset($_POST['ask']) && $currentUser)
 {
     $title = trim($_POST["title"] ?? "");
     $description = trim($_POST["description"] ?? "");
-    $categoryId = $_POST["category_id"] ?? "";
-    $errors = [];
+    $categoryId = filter_input(INPUT_POST, 'category_id', FILTER_VALIDATE_INT);
 
-    if ($title === "")
-    {
-        $errors["title"] = "Title required!";
-    }
-
-    if (empty($categoryId))
-    {
-        $errors["category"] = "Select category!";
-    }
+    $errors = QuestionValidator::validateAsk($title, $description, $categoryId);
 
     if ($errors)
     {
-        $old = ["title" => $title, "description" => $description, "categoryId"=>$categoryId];
+        $old = ["title" => $title, "description" => $description];
         header('Location: /?ask=true&' . http_build_query(["errors" => $errors, "old" => $old]));
         exit;
     }
