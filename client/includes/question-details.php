@@ -1,20 +1,17 @@
 <?php 
 
-require_once './config/db.php'; 
-$qId = $_GET["q-id"];
+require_once './config/db.php';
+require_once './server/Question.php';
 
-// get question by id includes author name using joins
-$stmt = $pdo->prepare("
-	SELECT question.title, question.description, question.created_at, user.name AS author_name, category.name AS category_name
-	FROM questions AS question
-	JOIN users AS user
-	ON user.id = question.user_id
-	JOIN categories AS category
-	ON category.id = question.category_id
-	WHERE question.id=?");
+// $qId = $_GET["q-id"];
 
-$stmt->execute([$qId]);
-$question = $stmt->fetch(PDO::FETCH_ASSOC);
+$questionModel = new Question($pdo);
+$id = filter_input(INPUT_GET, 'q-id', FILTER_VALIDATE_INT);
+$question = $id ? $questionModel->getQuestionById($id) : false;
+
+if (!$question) {
+	exit("Question not found!");
+}
 
 ?>
 

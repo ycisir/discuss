@@ -1,10 +1,10 @@
 <?php 
 
 require_once './config/db.php'; 
-// todo need to apply paginations
-$stmt = $pdo->prepare("SELECT * FROM questions ORDER BY created_at DESC");
-$stmt->execute();
-$questions = $stmt->fetchAll(PDO::FETCH_ASSOC);
+require_once './server/Question.php';
+
+$questionModel = new Question($pdo);
+$questions = $questionModel->getAllQuestions();
 
 ?>
 

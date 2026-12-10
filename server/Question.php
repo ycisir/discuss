@@ -1,0 +1,35 @@
+<?php
+
+class Question
+{
+	private PDO $pdo;
+
+	public function __construct(PDO $pdo)
+	{
+		$this->pdo = $pdo;
+	}
+
+	public function getAllQuestions()
+	{
+		// todo need to apply paginations
+		$stmt = $this->pdo->prepare("SELECT * FROM questions ORDER BY created_at DESC");
+		$stmt->execute();
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);;
+	}
+
+	public function getQuestionById($id)
+	{
+		$stmt = $this->pdo->prepare("
+		SELECT question.title, question.description, question.created_at, user.name AS author_name, category.name AS category_name
+		FROM questions AS question
+		JOIN users AS user
+		ON user.id = question.user_id
+		JOIN categories AS category
+		ON category.id = question.category_id
+		WHERE question.id=?");
+
+		$stmt->execute([$id]);
+
+		return $stmt->fetch(PDO::FETCH_ASSOC);
+	}
+}
