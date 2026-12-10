@@ -1,11 +1,10 @@
 <?php 
 
 require_once './config/db.php'; 
+require_once './server/models/Category.php';
 
-// todo apply count and get only category who has atleast one questions
-$stmt = $pdo->prepare("SELECT * FROM categories ORDER BY created_at DESC");
-$stmt->execute();
-$categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$categoryModel = new Category($pdo);
+$categories = $categoryModel->getAllCategories();
 
 ?>
 

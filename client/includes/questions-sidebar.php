@@ -1,3 +1,4 @@
 <?php
 
-echo "loaded questions sidebar in details page";
+// todo use getQuestionsByCategory in Quesition model
+echo "Working";

@@ -32,4 +32,10 @@ class Question
 
 		return $stmt->fetch(PDO::FETCH_ASSOC);
 	}
+
+	// todo get all questions by category
+	public function getQuestionsByCategory($categoryId)
+	{
+		
+	}
 }

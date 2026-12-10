@@ -1,7 +1,7 @@
 <?php 
 
 require_once './config/db.php'; 
-require_once './server/Question.php';
+require_once './server/models/Question.php';
 
 $questionModel = new Question($pdo);
 $questions = $questionModel->getAllQuestions();
