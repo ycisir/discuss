@@ -16,9 +16,10 @@ $answers = $answerModel->byQuestionId($id)
 	<? if ($answers): ?>
 		<ul class="bg-light rounded py-2">
 			<? foreach ($answers as $answer): ?>
-				<li class="list-group-item fw-light small">
-					<u><?= $answer["user_name"] ?></u>:
+				<li class="list-group-item fw-light small mb-1">
+					<u><?= strtolower($answer["user_name"]) ?></u>:
 					<span><?= $answer["body"] ?></span>
+					<p style="font-size: 11px;" class="m-0"><?= date('g:i a', strtotime($answer['created_at'])) ?></p>
 				</li>
 			<? endforeach; ?>
 		</ul>

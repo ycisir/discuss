@@ -18,7 +18,7 @@ class Answer
 	public function byQuestionId($question_id)
 	{
 		$stmt = $this->pdo->prepare("
-			SELECT answer.body, user.name AS user_name
+			SELECT answer.body, answer.created_at, user.name AS user_name
 			FROM answers AS answer
 			JOIN users as user
 			ON user.id = answer.user_id
