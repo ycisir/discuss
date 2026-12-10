@@ -22,4 +22,11 @@ class User
 		$stmt = $this->pdo->prepare("INSERT INTO users(name, email, password) VALUES(?, ?, ?)");
 		$stmt->execute([$fullname, $email, $hashedPassword]);
 	}
+
+	public function findByEmail($email)
+	{
+		$stmt = $this->pdo->prepare("SELECT id, name, email, password FROM users WHERE email=?");
+	    $stmt->execute([$email]);
+	    return $stmt->fetch(PDO::FETCH_ASSOC);
+	}
 }

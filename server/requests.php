@@ -7,7 +7,7 @@ require_once '../config/db.php';
 require_once './models/User.php';
 
 $errors = [];
-$user = new User($pdo);
+$userModel = new User($pdo);
 
 
 if (isset($_GET['logout']))
@@ -41,7 +41,7 @@ if (isset($_POST['register']))
     {
 		$errors["emailAddress"] = "Valid email address required!";
     }
-    elseif ($user->emailExists($emailAddress)) // if valid email but also in db
+    elseif ($userModel->emailExists($emailAddress)) // if valid email but also in db
     {
 		$errors["emailAddress"] = "Email address is already registered!";
     }
@@ -62,7 +62,7 @@ if (isset($_POST['register']))
     // process request
     if (!$errors)
     {
-		$user->register($fullName, $emailAddress, $securePassword);
+		$userModel->register($fullName, $emailAddress, $securePassword);
 		header('Location: /?login=true&success_message=' . urlencode("User registered successfully."));
 		exit;
     }
@@ -80,10 +80,7 @@ if (isset($_POST['login']))
 		exit;
     }
 
-    $stmt = $pdo->prepare("SELECT * FROM users WHERE email=?");
-    $stmt->execute([$emailAddress]);
-    $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
+    $user = $userModel->findByEmail($emailAddress);
 
     if (!$user || !password_verify($securePassword, $user['password']))
     {
