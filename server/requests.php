@@ -7,8 +7,9 @@ require_once '../config/db.php';
 require_once './models/User.php';
 require_once './models/Question.php';
 require_once './models/Answer.php';
+require_once './validators/UserValidator.php';
 
-$errors = [];
+
 $userModel = new User($pdo);
 $questionModel = new Question($pdo);
 $answerModel = new Answer($pdo);
@@ -35,26 +36,7 @@ if (isset($_POST['register']))
 	$emailAddress = strtolower(trim($_POST["emailAddress"] ?? ""));
 	$securePassword = $_POST["securePassword"] ?? "";
 
-	if ($fullName === "")
-	{
-		$errors["fullName"] = "Full name required!";
-	}
-
-	// validate email and check unique email
-    if (!filter_var($emailAddress, FILTER_VALIDATE_EMAIL) || $emailAddress === "")
-    {
-		$errors["emailAddress"] = "Valid email address required!";
-    }
-    elseif ($userModel->emailExists($emailAddress)) // if valid email but also in db
-    {
-		$errors["emailAddress"] = "Email address is already registered!";
-    }
-
-    // validate password
-    if (strlen($securePassword) < 6 || $securePassword === "")
-    {
-        $errors["securePassword"] = "Password must contain at least 6 characters.";
-    }
+    $errors = UserValidator::validateRegistration($fullName, $emailAddress, $securePassword, $userModel);
 
     if ($errors)
     {
@@ -78,9 +60,11 @@ if (isset($_POST['login']))
     $emailAddress = strtolower(trim($_POST["emailAddress"] ?? ""));
     $securePassword = $_POST["securePassword"] ?? "";
 
-    if (!filter_var($emailAddress, FILTER_VALIDATE_EMAIL) || $securePassword === "")
+    $error = UserValidator::validateLogin($emailAddress, $securePassword);
+
+    if ($error)
     {
-		header('Location: /?login=true&error_message=' . urldecode('Enter valid email address and password!'));
+		header('Location: /?login=true&error_message=' . urldecode($error));
 		exit;
     }
 
@@ -105,6 +89,7 @@ if (isset($_POST['ask']) && $currentUser)
     $title = trim($_POST["title"] ?? "");
     $description = trim($_POST["description"] ?? "");
     $categoryId = $_POST["category_id"] ?? "";
+    $errors = [];
 
     if ($title === "")
     {
