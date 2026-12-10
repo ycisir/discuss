@@ -12,7 +12,8 @@ $answers = $answerModel->byQuestionId($id)
 ?>
 
 <div class="mb-3">
-	<h6 class="text-bold mb-1">Answers:</h6>
+	<h6 class="text-bold mb-0">Answers:</h6>
+	<a href="/?q-id=<?= $id ?>" style="font-size: 12px;">refresh</a>
 	<? if ($answers): ?>
 		<ul class="bg-light rounded py-2">
 			<? foreach ($answers as $answer): ?>
