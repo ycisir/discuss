@@ -14,7 +14,7 @@ class Question
 		// todo need to apply paginations
 		$stmt = $this->pdo->prepare("SELECT * FROM questions ORDER BY created_at DESC");
 		$stmt->execute();
-		return $stmt->fetchAll(PDO::FETCH_ASSOC);;
+		return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
 
 	public function findById($id)

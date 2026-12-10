@@ -26,14 +26,12 @@ if (!$question) {
 		Category: <?= htmlspecialchars($question["category_name"]) ?>
 	</small>
 
-	<p class="text-muted">
+	<p class="text-muted small">
 		Description: <?= !empty($question["description"]) ? htmlspecialchars($question["description"]) : "No description!" ?>
 	<p>
 </div>
 
-<div class="mb-3">
-	Answers:
-</div>
+<? include_once 'answers.php'; ?>
 
 <? if ($currentUser): ?>
 
