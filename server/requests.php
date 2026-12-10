@@ -5,9 +5,11 @@ $currentUser = $_SESSION["user"] ?? null;
 
 require_once '../config/db.php';
 require_once './models/User.php';
+require_once './models/Question.php';
 
 $errors = [];
 $userModel = new User($pdo);
+$questionModel = new Question($pdo);
 
 
 if (isset($_GET['logout']))
@@ -121,8 +123,7 @@ if (isset($_POST['ask']) && $currentUser)
 
     if (!$errors)
     {
-        $stmt = $pdo->prepare("INSERT INTO questions(title, description, user_id, category_id) VALUES(?, ?, ?, ?)");
-        $stmt->execute([$title, $description, $currentUser["id"], $categoryId]);
+        $questionModel->create($title, $description, $currentUser["id"], $categoryId);
         header('Location: /?success_message=' . urlencode("Question created successfully."));
         exit;
     }

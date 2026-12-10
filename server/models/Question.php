@@ -38,8 +38,9 @@ class Question
 	{
 	}
 
-	// public function create()
-	// {
-
-	// }
+	public function create($title, $description, $user_id, $category_id)
+	{
+		$stmt = $this->pdo->prepare("INSERT INTO questions(title, description, user_id, category_id) VALUES(?, ?, ?, ?)");
+        $stmt->execute([$title, $description, $user_id, $category_id]);
+	}
 }
