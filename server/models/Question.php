@@ -20,7 +20,10 @@ class Question
 	public function findById($id)
 	{
 		$stmt = $this->pdo->prepare("
-		SELECT question.title, question.description, question.created_at, user.name AS author_name, category.name AS category_name
+		SELECT question.title, question.description, question.created_at,
+		user.name AS author_name,
+		category.id AS category_id,
+		category.name AS category_name
 		FROM questions AS question
 		JOIN users AS user
 		ON user.id = question.user_id
