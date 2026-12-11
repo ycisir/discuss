@@ -52,7 +52,8 @@ else
                     </a>
                 </h4>
 
-                <? if ($uId && $currentUser && $uId === $currentUser["id"]): ?>
+                <!-- check if user is logged-in and have visited user-id and visited user id is equal to logged-in user id then show delete button -->
+                <? if ($currentUser && $uId && $uId === $currentUser["id"]): ?>
                     <a href="./server/requests.php?delete=<?= $question["id"] ?>&u-id=<?= $uId ?>"
                        class="text-danger ms-auto small text-decoration-none" onclick="return confirm('Are you sure you want to delete this question?');">
                         Delete
@@ -61,10 +62,7 @@ else
             </div>
 
             <small class="card-text fw-light d-block mt-2">
-                Description:
-                <?= !empty($question["description"])
-                    ? htmlspecialchars($question["description"])
-                    : "No description!" ?>
+                Description: <?= !empty($question["description"]) ? htmlspecialchars($question["description"]) : "No description!" ?>
             </small>
         </div>
     </div>

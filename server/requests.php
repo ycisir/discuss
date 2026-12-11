@@ -16,6 +16,8 @@ $questionModel = new Question($pdo);
 $answerModel = new Answer($pdo);
 
 $uId = filter_input(INPUT_GET, 'u-id', FILTER_VALIDATE_INT);
+
+// check if user is logged-in and question is created-by logged-in user and have question-id then perform delete
 if (isset($_GET['delete']) && $currentUser && $uId === $currentUser["id"])
 {
     $questionModel->destroy($_GET['delete']);
