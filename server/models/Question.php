@@ -62,4 +62,10 @@ class Question
         $stmt->execute(["%$search%"]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
 	}
+
+	public function destroy($id)
+	{
+		$stmt = $this->pdo->prepare("DELETE FROM questions WHERE id=?");
+		$stmt->execute([$id]);
+	}
 }

@@ -15,6 +15,13 @@ $userModel = new User($pdo);
 $questionModel = new Question($pdo);
 $answerModel = new Answer($pdo);
 
+$uId = filter_input(INPUT_GET, 'u-id', FILTER_VALIDATE_INT);
+if (isset($_GET['delete']) && $currentUser && $uId === $currentUser["id"])
+{
+    $questionModel->destroy($_GET['delete']);
+    header("Location: /?u-id=$uId&success_message=" . urlencode('Question deleted successfully'));
+    exit;
+}
 
 if (isset($_GET['logout']))
 {

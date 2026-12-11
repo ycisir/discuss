@@ -26,6 +26,7 @@ class Category
 	        ON question.category_id = category.id
 	        GROUP BY category.id, category.name
 	        ORDER BY question_count DESC
+	        LIMIT 30
 		");
 
 	    $stmt->execute();
