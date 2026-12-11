@@ -47,6 +47,11 @@
 			// this show users questions
 			include_once './client/questions.php';
 		}
+		elseif (isset($_GET['search']))
+		{
+			// this show searched questions
+			include_once './client/questions.php';
+		}
 		else
 		{
 			// list all questions/home page

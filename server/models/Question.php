@@ -55,4 +55,11 @@ class Question
 		$stmt = $this->pdo->prepare("INSERT INTO questions(title, description, user_id, category_id) VALUES(?, ?, ?, ?)");
         $stmt->execute([$title, $description, $user_id, $category_id]);
 	}
+
+	public function searchByTitle($search)
+	{
+		$stmt = $this->pdo->prepare("SELECT * FROM questions WHERE title LIKE ? ORDER BY created_at DESC");
+        $stmt->execute(["%$search%"]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+	}
 }

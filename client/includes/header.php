@@ -12,7 +12,7 @@
 
             <div class="mx-auto my-2 my-lg-0">
                 <form class="d-flex" role="search">
-                    <input class="form-control me-2" type="search" placeholder="Search Questions" aria-label="Search"/>
+                    <input class="form-control me-2" type="search" name="search" value="<?= $_GET["search"] ?? "" ?>" placeholder="Search Questions" aria-label="Search"/>
                     <button class="btn btn-sm btn-outline-success" type="submit">Search</button>
                 </form>
             </div>

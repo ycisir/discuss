@@ -4,11 +4,14 @@ require_once './config/db.php';
 require_once './server/models/Question.php';
 
 $questionModel = new Question($pdo);
-// category id
+// category_id
 $cId = filter_input(INPUT_GET, 'c-id', FILTER_VALIDATE_INT);
 
-// user id
+// user_id
 $uId = filter_input(INPUT_GET, 'u-id', FILTER_VALIDATE_INT);
+
+// search query
+$searchQuery = $_GET["search"] ?? "";
 
 if ($cId)
 {
@@ -17,6 +20,10 @@ if ($cId)
 elseif ($uId)
 {
 	$questions = $questionModel->findByUser($uId);
+}
+elseif ($searchQuery)
+{
+	$questions = $questionModel->searchByTitle($searchQuery);
 }
 else
 {
