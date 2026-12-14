@@ -11,4 +11,4 @@ A responsive online discussion forum built with PHP, MySQL, PDO, HTML/CSS and Bo
 - Browse questions by category
 - Responsive design for desktop and mobile
 
-Live demo: [Visit Discuss](example.com)
+Live demo: [Visit Discuss](https://discuss.site.je/)
