@@ -74,7 +74,7 @@ if (isset($_POST['login']))
 
     if ($error)
     {
-		header('Location: /?login=true&error_message=' . urldecode($error));
+		header('Location: /?login=true&error_message=' . urlencode($error));
 		exit;
     }
 
